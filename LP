@@ -1,0 +1,114 @@
+clc;
+clear;
+
+% Decision variables
+x1 = optimvar('x1','LowerBound',0,'UpperBound',Inf); % Copper A
+x2 = optimvar('x2','LowerBound',0,'UpperBound',Inf); % Copper B
+x3 = optimvar('x3','LowerBound',0,'UpperBound',Inf); % Copper C
+x4 = optimvar('x4','LowerBound',0,'UpperBound',Inf); % Bronze
+x5 = optimvar('x5','LowerBound',0,'UpperBound',Inf); % Brass
+x6 = optimvar('x6','LowerBound',0,'UpperBound',Inf); % Jalusy
+x7 = optimvar('x7','LowerBound',0,'UpperBound',Inf); % Aluminum
+
+%% =========================
+% OBJECTIVE FUNCTION 1
+% High Copper Price (March 2026)
+%% =========================
+Z1 = 60000*x1 + 55000*x2 + 50000*x3 + 32000*x4 + 23000*x5 + 13000*x6 + 15000*x7;
+
+prob1 = optimproblem('Objective', Z1, 'ObjectiveSense','max');
+
+prob1.Constraints.c1  = 673000*x1 + 657000*x2 + 625000*x3 + 360000*x4 + 255000*x5 + 96000*x6 + 75000*x7 <= 10000000;% High
+prob1.Constraints.c2  = 0.25*x1 + 0.25*x2 + 0.25*x3 + 0.5*x4 + 0.5*x5 + x6 + x7 <= 35;
+prob1.Constraints.c3  = 3.5*x1 + 4*x2 + 2.5*x3 + 2.5*x4 + 2.5*x5 + 4*x6 + 4*x7 <= 400;
+prob1.Constraints.c4  = x3 >= 0.01*x1;
+prob1.Constraints.c5  = x7 >= 0.10*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c6  = x1 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c7  = x2 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c8  = x3 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c9  = x4 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c10 = x5 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c11 = x6 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c12 = x7 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob1.Constraints.c13 = x4 == 5;
+
+[sol1,fval1] = solve(prob1);
+
+%% =========================
+% OBJECTIVE FUNCTION 2
+% Low Copper Price (November 2025)
+%% =========================
+
+Z2 = 43000*x1 + 34000*x2 + 41000*x3 + 32000*x4 + 24000*x5 + 12000*x6 + 14000*x7;
+
+prob2 = optimproblem('Objective', Z2, 'ObjectiveSense','max');
+
+prob2.Constraints.c1 = 508000*x1 + 496000*x2 + 468000*x3 + 328000*x4 + 232000*x5 + 83000*x6 + 60000*x7 <= 10000000;
+prob2.Constraints.c2  = 0.25*x1 + 0.25*x2 + 0.25*x3 + 0.5*x4 + 0.5*x5 + x6 + x7 <= 35;
+prob2.Constraints.c3  = 3.5*x1 + 4*x2 + 2.5*x3 + 2.5*x4 + 2.5*x5 + 4*x6 + 4*x7 <= 400;
+prob2.Constraints.c4  = x3 >= 0.01*x1;
+prob2.Constraints.c5  = x7 >= 0.10*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+
+prob2.Constraints.c6  = x1 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob2.Constraints.c7  = x2 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob2.Constraints.c8  = x3 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob2.Constraints.c9  = x4 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob2.Constraints.c10 = x5 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob2.Constraints.c11 = x6 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+prob2.Constraints.c12 = x7 >= 0.05*(x1 + x2 + x3 + x4 + x5 + x6 + x7);
+
+prob2.Constraints.c13 = x4 == 5;
+
+[sol2,fval2] = solve(prob2);
+
+%% =========================
+% DISPLAY RESULTS
+%% =========================
+
+capital_limit = 10000000;
+space_limit   = 35;
+people_limit  = 400;
+
+%% ---- Scenario A ----
+disp('HIGH COPPER PRICE (MARCH 2026)')
+
+[sol1,fval1] = solve(prob1);
+disp(['x1 = ', num2str(sol1.x1)])
+disp(['x2 = ', num2str(sol1.x2)])
+disp(['x3 = ', num2str(sol1.x3)])
+disp(['x4 = ', num2str(sol1.x4)])
+disp(['x5 = ', num2str(sol1.x5)])
+disp(['x6 = ', num2str(sol1.x6)])
+disp(['x7 = ', num2str(sol1.x7)])
+disp(['Maximum Profit = ', num2str(fval1)])
+
+capital1 = 673000*sol1.x1 + 657000*sol1.x2 + 625000*sol1.x3 + 360000*sol1.x4 + 255000*sol1.x5 + 96000*sol1.x6 + 75000*sol1.x7;
+space1   = 0.25*sol1.x1 + 0.25*sol1.x2 + 0.25*sol1.x3 + 0.5*sol1.x4 + 0.5*sol1.x5 + sol1.x6 + sol1.x7;
+people1  = 3.5*sol1.x1 + 4*sol1.x2 + 2.5*sol1.x3 + 2.5*sol1.x4 + 2.5*sol1.x5 + 4*sol1.x6 + 4*sol1.x7;
+
+disp('--- Resource Usage ---')
+fprintf('Capital: %.0f / %.0f pesos\n', capital1, capital_limit);
+fprintf('Space: %.2f / %.2f pallet spaces\n', space1, space_limit);
+fprintf('Man Hours: %.2f / %.2f hours\n', people1, people_limit);
+
+%% ---- Scenario B ----
+disp(' ')
+disp('COPPER PRICE (NOVEMBER 2025)')
+
+disp(['x1 = ', num2str(sol2.x1)])
+disp(['x2 = ', num2str(sol2.x2)])
+disp(['x3 = ', num2str(sol2.x3)])
+disp(['x4 = ', num2str(sol2.x4)])
+disp(['x5 = ', num2str(sol2.x5)])
+disp(['x6 = ', num2str(sol2.x6)])
+disp(['x7 = ', num2str(sol2.x7)])
+disp(['Maximum Profit = ', num2str(fval2)])
+
+capital2 = 508000*sol2.x1 + 496000*sol2.x2 + 468000*sol2.x3 + 328000*sol2.x4 + 232000*sol2.x5 + 83000*sol2.x6 + 60000*sol2.x7;
+space2   = 0.25*sol2.x1 + 0.25*sol2.x2 + 0.25*sol2.x3 + 0.5*sol2.x4 + 0.5*sol2.x5 + sol2.x6 + sol2.x7;
+people2  = 3.5*sol2.x1 + 4*sol2.x2 + 2.5*sol2.x3 + 2.5*sol2.x4 + 2.5*sol2.x5 + 4*sol2.x6 + 4*sol2.x7;
+
+disp('--- Resource Usage ---')
+fprintf('Capital: %.0f / %.0f pesos\n', capital2, capital_limit);
+fprintf('Space: %.2f / %.2f pallet spaces\n', space2, space_limit);
+fprintf('Man Hours: %.2f / %.2f hours\n', people2, people_limit);
